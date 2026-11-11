@@ -2,23 +2,30 @@
 
 Portfolio de connaissances : exploration des projets et compétences dans un graphe RDF, API FastAPI et validation SHACL avant publication.
 
-**Livraison 0.1.0 — MVP local.** Les projets fournis sont fictifs. Le stockage est un fichier RDF persistant, interrogé avec RDFLib/SPARQL ; Fuseki, le GraphRAG et les modèles ML restent à intégrer.
+**Livraison 0.2.0.** Fuseki/TDB2 assure le stockage dans Docker Compose. Le mode fichier de la v0.1 reste disponible. Les projets fournis sont fictifs ; GraphRAG et les modèles ML restent à intégrer.
 
-## Démarrage avec Docker
+## Démarrage avec Fuseki
 
-Prérequis : Docker avec le plugin Compose.
+Prérequis : Docker avec le plugin Compose. Le premier build télécharge la distribution officielle Apache Fuseki 5.3.0, vérifiée par SHA-512, et une image Java 21.
 
 ```sh
 cp .env.example .env
-# Facultatif : renseigner INGEST_TOKEN dans .env pour autoriser les écritures.
+# Générer un secret : python -c "import secrets; print(secrets.token_urlsafe(32))"
+# Renseigner INGEST_TOKEN dans .env pour autoriser les écritures et exports.
 docker compose up --build -d
 ```
 
 Portfolio : http://localhost:8000 · Documentation API : http://localhost:8000/docs
 
-Le volume `portfolio_data` conserve les données publiées. Sans `INGEST_TOKEN`, la consultation reste disponible et les écritures sont désactivées. Le port est lié à localhost ; le déploiement public avec HTTPS constitue une livraison distincte.
+Fuseki démarre **vide** : aucune donnée distante n’est créée ou écrasée au démarrage de l’API. Pour publier les exemples, installer les dépendances Python ci-dessous, définir `INGEST_TOKEN` dans le terminal avec la même valeur que dans `.env`, puis lancer :
 
-## Développement local
+```sh
+python scripts/portfolio.py publish --file data/demo.ttl
+```
+
+Sans jeton, la consultation reste disponible et les écritures/exports sont désactivés. Le volume `fuseki_data` conserve le dataset. Fuseki n’expose aucun port sur l’hôte ; son réseau Docker est interne. L’API est liée à localhost. HTTPS et hébergement public seront traités séparément.
+
+## Développement local et mode fichier
 
 Prérequis : Python 3.11+ et Node.js 22.
 
@@ -32,69 +39,101 @@ npm run build --prefix frontend
 uvicorn app.main:app --reload
 ```
 
-Pour travailler sur l’interface avec rechargement automatique, lancer `npm run dev --prefix frontend` dans un second terminal, puis ouvrir http://localhost:5173. Vite transmet `/api` au backend sur le port 8000.
+Par défaut, Uvicorn utilise le stockage fichier et les exemples si le fichier n’existe pas. `npm run dev --prefix frontend` démarre Vite sur http://localhost:5173, avec `/api` transmis au backend sur le port 8000.
 
-Pour activer les écritures, définir la variable d’environnement `INGEST_TOKEN` avant de démarrer Uvicorn. Le fichier `.env` est chargé par Compose, pas automatiquement par Uvicorn.
+Pour connecter Uvicorn à un Fuseki existant, définir `STORAGE_BACKEND=fuseki` et `FUSEKI_DATASET_URL=https://votre-serveur/portfolio`. Le dataset doit déjà exister et autoriser les requêtes et les écritures Graph Store. `FUSEKI_USER` et `FUSEKI_PASSWORD` permettent l’authentification Basic si le serveur la demande ; utiliser HTTPS hors réseau local privé. Les URL ne doivent contenir ni identifiants ni paramètres. Cet adaptateur accède directement au service privé et ignore les variables de proxy sortant.
 
-## API
+Pour conserver Docker avec le stockage fichier :
+
+```sh
+docker compose -f compose.file.yaml up --build -d
+```
+
+Le volume `portfolio_data` de la v0.1 reste utilisé dans ce mode. Un seul worker/processus est autorisé pour le fichier ; plusieurs clients/processus peuvent partager Fuseki. Une seule instance Fuseki doit ouvrir son volume TDB2.
+
+Le fichier `.env` est chargé par Compose, pas par Uvicorn ou les scripts Python. Exporter `INGEST_TOKEN` dans l’environnement du terminal avant d’utiliser les scripts.
+
+## API et rapports de validation
 
 | Méthode | Route | Fonction |
 | --- | --- | --- |
-| GET | `/api/health` | État du service et nombre de projets |
+| GET | `/api/health` | État, version, mode de stockage et nombre de projets |
 | GET | `/api/projects?skill=<URI>` | Projets, éventuellement filtrés |
 | GET | `/api/skills` | Compétences et nombre de projets associés |
 | GET | `/api/graph?skill=<URI>` | Nœuds et relations pour la visualisation |
-| POST | `/api/validate` | Valider un document sans le publier, authentification requise |
-| PUT | `/api/portfolio` | Remplacer tout le graphe publié, authentification requise |
+| POST | `/api/validate` | Validation et rapport Turtle dans la réponse JSON, sans publication |
+| POST | `/api/validate/report` | Télécharger un rapport SHACL RDF/Turtle |
+| GET | `/api/portfolio` | Exporter le graphe publié au format Turtle |
+| PUT | `/api/portfolio` | Remplacer entièrement le graphe publié |
 
-Les écritures attendent `Authorization: Bearer <INGEST_TOKEN>` et un JSON `{"turtle": "..."}`. `PUT` remplace l’ensemble des données, sans fusion implicite. La publication suit : parsing Turtle → contrôle SHACL → écriture temporaire → remplacement atomique → mise à jour en mémoire. Une erreur de validation renvoie HTTP 422 avec la liste des violations. Les documents Turtle sont limités à 1 Mio, les requêtes JSON à 1 100 000 octets.
+Les quatre dernières opérations exigent `Authorization: Bearer <INGEST_TOKEN>`. Les POST/PUT attendent un JSON `{"turtle": "..."}`. `PUT` remplace le graphe publié sans fusion et conserve les autres graphes du dataset.
 
-Exemple avec un client Python, après configuration du jeton dans l’environnement :
+La validation suit : taille → parsing Turtle → présence d’un projet → SHACL. Les échecs renvoient HTTP 422 et indiquent `stage` (`input`, `syntax`, `shacl`). Un véritable `sh:ValidationReport` est fourni uniquement lorsque SHACL a pu s’exécuter : `reportTurtle` vaut `null` avant cette étape. Les documents Turtle sont limités à 1 Mio, les requêtes JSON à 1 100 000 octets.
 
-```python
-import os
-from pathlib import Path
-import httpx
+`POST /api/validate/report` retourne `text/turtle` en pièce jointe, avec HTTP 200 si conforme ou HTTP 422 si SHACL trouve des violations. Les erreurs de syntaxe/d’entrée restent des réponses JSON HTTP 422. Le rapport n’est pas conservé sur le serveur.
 
-response = httpx.put(
-    'http://localhost:8000/api/portfolio',
-    headers={'Authorization': f"Bearer {os.environ['INGEST_TOKEN']}"},
-    json={'turtle': Path('data/demo.ttl').read_text(encoding='utf-8')},
-)
-response.raise_for_status()
-print(response.json())
+```sh
+# Export ; refuse d’écraser un fichier existant.
+python scripts/portfolio.py export --output portfolio-backup.ttl
+# Rapport conforme ou non conforme, sans publication.
+python scripts/portfolio.py report --file data/demo.ttl --output validation-report.ttl
+# Publication d’un graphe complet, après validation.
+python scripts/portfolio.py publish --file portfolio-backup.ttl
 ```
+
+Le script retourne le code 2 lorsqu’un rapport SHACL non conforme a été enregistré. Une erreur réseau ou de stockage renvoie une erreur sans relance automatique. Après une publication dont la réponse est perdue, vérifier l’état du graphe : la transaction peut avoir été validée par Fuseki.
+
+## Migrer depuis la v0.1
+
+Aucune migration automatique n’écrase les données existantes.
+
+1. Depuis ce même répertoire et avec le même nom de projet Compose, démarrer la v0.2 en mode fichier : `docker compose -f compose.file.yaml up --build -d`. Elle retrouve le volume `portfolio_data` de la v0.1.
+2. Avec le jeton configuré, exporter : `python scripts/portfolio.py export --output migration-v01.ttl`.
+3. Arrêter le service fichier : `docker compose -f compose.file.yaml down`. Ne pas utiliser `-v`.
+4. Démarrer Fuseki : `docker compose up --build -d`.
+5. Publier la sauvegarde : `python scripts/portfolio.py publish --file migration-v01.ttl`.
+6. Vérifier les projets affichés et conserver la sauvegarde. L’ancien volume fichier reste intact.
 
 ## Validation et qualité
 
 ```sh
-ruff check backend
-ruff format --check backend
+ruff check backend scripts
+ruff format --check backend scripts
 pytest -q
 npm run build --prefix frontend
 ```
 
-GitHub Actions exécute les tests backend, le contrôle de style, la compilation TypeScript et la construction Docker et le démarrage du conteneur. Le script `scripts/check_browser.py` vérifie aussi les parcours ordinateur/mobile avec Playwright et Chromium (serveur actif sur le port 8000 ; installer `playwright` séparément et disposer de `/usr/bin/chromium`). Les dépendances sont figées dans les fichiers `requirements*.lock` et `frontend/package-lock.json`.
+Les tests nécessitant Fuseki sont ignorés sans configuration. Sur un dataset **jetable uniquement**, ils vérifient publication, rejet, lectures concurrentes et indépendance des graphes :
 
-Les contraintes couvrent les noms, descriptions, compétences référencées, dates et certaines relations orphelines. Elles ne constituent pas une garantie universelle de cohérence : les règles évolueront avec l’ontologie.
+```sh
+FUSEKI_TEST_URL=http://localhost:3030/portfolio pytest -q backend/tests/integration
+```
+
+Ces tests remplacent le graphe publié. Ne jamais pointer vers un dataset de production. Pour tester aussi un vrai redémarrage Docker, ajouter `FUSEKI_RESTART_CONTAINER=<nom-du-conteneur-jetable>`.
+
+GitHub Actions exécute les tests backend, le style, la compilation frontend, le démarrage du conteneur applicatif et les tests sur un vrai Fuseki avec redémarrage et volume persistant. `scripts/check_browser.py` couvre les parcours ordinateur/mobile avec Playwright et Chromium (serveur sur le port 8000, trois exemples publiés, package `playwright` et `/usr/bin/chromium` requis séparément).
+
+Les dépendances sont figées dans `requirements*.lock` et `frontend/package-lock.json`.
 
 ## Structure
 
 ```text
-backend/app/       API, validation et stockage atomique
-backend/tests/   Tests d’intégration et de persistance
-data/              Ontologie, contraintes SHACL et exemples fictifs
-frontend/          React, TypeScript, Vite et Cytoscape.js
-queries/           Requêtes SPARQL de référence
-docs/              Spécifications, architecture et feuille de route
+backend/app/                 API, validation, adaptateurs fichier et Fuseki
+backend/tests/               Tests backend et intégration Fuseki
+infra/fuseki/                Image Apache Fuseki/TDB2 et contrôle de santé
+data/                        Ontologie, contraintes SHACL et exemples fictifs
+frontend/                    React, TypeScript, Vite et Cytoscape.js
+scripts/                     Publication, export, rapports et contrôle navigateur
+queries/                     Requêtes SPARQL de référence
+docs/                        Spécifications, architecture et feuille de route
 ```
 
-## Limites du MVP
+## Limites
 
-- Un seul processus Uvicorn et un seul écrivain : ne pas utiliser plusieurs workers ou réplicas avec le stockage fichier.
-- Consultation limitée aux routes API prévues ; aucun endpoint SPARQL arbitraire n’est exposé.
-- Pas d’extraction LLM, de résolution d’entités, de chatbot, de GNN ou de fine-tuning à ce stade.
-- Pas de déploiement public automatique, d’administration graphique ou de gestion multi-utilisateur.
-- Les libellés RDF utilisent `xsd:string` ; les libellés multilingues nécessiteront une évolution des shapes.
+- Les écritures concurrentes remplacent chacune le graphe complet : la dernière transaction validée gagne. Pas de fusion ni de verrouillage optimiste.
+- L’application lit un snapshot du graphe distant à chaque consultation ; l’optimisation des requêtes pour de gros volumes est à venir.
+- La validation SHACL couvre les règles définies, sans garantir toute cohérence métier possible.
+- Les libellés utilisent `xsd:string` ; les libellés multilingues nécessiteront une évolution des shapes.
+- Pas d’extraction LLM, de GraphRAG, d’interface d’administration ou de déploiement public à ce stade.
 
-Voir [la feuille de route](docs/roadmap.md), [les décisions d’architecture](docs/architecture.md) et [les spécifications originales](docs/specifications.md).
+Voir [l’architecture](docs/architecture.md), [la feuille de route](docs/roadmap.md) et [les spécifications originales](docs/specifications.md).

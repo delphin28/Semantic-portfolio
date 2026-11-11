@@ -4,8 +4,8 @@ Chaque livraison passe par une branche et une pull request avec critères de val
 
 | Version | Périmètre | Critères de réception |
 | --- | --- | --- |
-| 0.1.0 | Ontologie, SHACL, API, stockage local, portfolio interactif, Docker et CI | Tests de rejet et de persistance, compilation, parcours navigateur |
-| 0.2.0 | Fuseki et rapports SHACL RDF exportables | Publication transactionnelle, persistance et reprise testées contre le service réel |
+| 0.1.0 — livré | Ontologie, SHACL, API, stockage local, portfolio interactif, Docker et CI | Tests de rejet et de persistance, compilation, parcours navigateur |
+| 0.2.0 — livraison courante | Fuseki et rapports SHACL RDF exportables | Publication transactionnelle, persistance et reprise testées contre le service réel |
 | 0.3.0 | Ingestion de textes par LLM et corpus annoté | Comparaison sur test indépendant ; précision, rappel, F1 et taux de conformité publiés |
 | 0.4.0 | Résolution d’entités et Wikidata | Seuils évalués, provenance, annulation des fusions et cache |
 | 0.5.0 | Recherche hybride et GraphRAG | Réponses sourcées, questions sans réponse et contraintes SPARQL évaluées |
@@ -14,8 +14,8 @@ Chaque livraison passe par une branche et une pull request avec critères de val
 ## Backlog immédiat
 
 - Compléter le parcours personne → rôle → projet et les règles associées.
-- Ajouter la provenance des données et des rapports de validation RDF téléchargeables.
-- Introduire un adaptateur de stockage Fuseki, avec un service de test en CI.
+- Ajouter la provenance des données extraites et un corpus annoté.
+- Établir une référence d’extraction LLM avant tout fine-tuning.
 - Ajouter les parcours navigateur automatisés à la CI.
 - Remplacer les exemples par les contenus réels fournis par le propriétaire.
 

@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -11,7 +12,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto("http://127.0.0.1:8000")
+    page.goto(os.getenv("PORTFOLIO_URL", "http://127.0.0.1:8000"))
     page.locator(".project-card").first.wait_for()
     assert page.locator(".project-card").count() == 3
     page.locator("canvas").first.wait_for()
