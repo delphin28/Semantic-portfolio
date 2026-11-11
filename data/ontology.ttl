@@ -1,0 +1,16 @@
+@prefix ex: <https://example.org/portfolio/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:Project a rdfs:Class ; rdfs:subClassOf schema:ResearchProject .
+ex:Skill a rdfs:Class ; rdfs:subClassOf schema:DefinedTerm .
+ex:Company a rdfs:Class ; rdfs:subClassOf foaf:Organization .
+ex:Role a rdfs:Class .
+ex:usesSkill a rdf:Property ; rdfs:domain ex:Project ; rdfs:range ex:Skill .
+ex:realizedFor a rdf:Property ; rdfs:domain ex:Project ; rdfs:range ex:Company .
+ex:hasRole a rdf:Property ; rdfs:domain foaf:Person ; rdfs:range ex:Role .
+ex:inProject a rdf:Property ; rdfs:domain ex:Role ; rdfs:range ex:Project .
+ex:startDate a rdf:Property ; rdfs:range xsd:date .
+ex:endDate a rdf:Property ; rdfs:range xsd:date .

@@ -1,0 +1,6 @@
+PREFIX ex: <https://example.org/portfolio/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?project ?name ?skillName WHERE {
+  ?project a ex:Project ; rdfs:label ?name ; ex:usesSkill ?skill .
+  ?skill rdfs:label ?skillName .
+} ORDER BY ?name ?skillName
