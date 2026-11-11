@@ -1,0 +1,28 @@
+@prefix ex: <https://example.org/portfolio/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Donnees fictives destinees exclusivement a la demonstration.
+<https://example.org/portfolio/skill/python> a ex:Skill ; rdfs:label "Python" .
+<https://example.org/portfolio/skill/rdf> a ex:Skill ; rdfs:label "RDF & SPARQL" .
+<https://example.org/portfolio/skill/qa> a ex:Skill ; rdfs:label "Assurance qualite" .
+<https://example.org/portfolio/skill/react> a ex:Skill ; rdfs:label "React" .
+<https://example.org/portfolio/skill/ml> a ex:Skill ; rdfs:label "Machine Learning" .
+<https://example.org/portfolio/company/lab> a ex:Company ; rdfs:label "Laboratoire de demonstration" .
+<https://example.org/portfolio/project/semantic-portfolio> a ex:Project ;
+    rdfs:label "Semantic Portfolio" ;
+    schema:description "Un portfolio qui relie les projets et les competences dans un graphe de connaissances, avec validation semantique avant publication." ;
+    ex:usesSkill <https://example.org/portfolio/skill/python>, <https://example.org/portfolio/skill/rdf>, <https://example.org/portfolio/skill/react> ;
+    ex:startDate "2026-01-15"^^xsd:date .
+<https://example.org/portfolio/project/quality-gate> a ex:Project ;
+    rdfs:label "Semantic Quality Gate" ;
+    schema:description "Une chaine de controle des donnees RDF : contraintes SHACL, rapports de validation et rejet des donnees incoherentes." ;
+    ex:usesSkill <https://example.org/portfolio/skill/python>, <https://example.org/portfolio/skill/qa>, <https://example.org/portfolio/skill/rdf> ;
+    ex:realizedFor <https://example.org/portfolio/company/lab> ;
+    ex:startDate "2025-09-01"^^xsd:date ; ex:endDate "2025-12-15"^^xsd:date .
+<https://example.org/portfolio/project/entity-linking> a ex:Project ;
+    rdfs:label "Entity Linking Lab" ;
+    schema:description "Une experimentation sur la resolution des synonymes et le rapprochement de competences dans un referentiel commun." ;
+    ex:usesSkill <https://example.org/portfolio/skill/python>, <https://example.org/portfolio/skill/ml> ;
+    ex:startDate "2025-04-01"^^xsd:date ; ex:endDate "2025-07-30"^^xsd:date .

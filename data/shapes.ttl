@@ -1,0 +1,32 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/portfolio/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:NamedEntityShape a sh:NodeShape ;
+    sh:targetClass ex:Project, ex:Skill, ex:Company, ex:Role ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "Un nom non vide est obligatoire." ] .
+
+ex:ProjectShape a sh:NodeShape ; sh:targetClass ex:Project ;
+    sh:property [ sh:path schema:description ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path ex:usesSkill ; sh:minCount 1 ; sh:class ex:Skill ;
+        sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path ex:realizedFor ; sh:maxCount 1 ; sh:class ex:Company ] ;
+    sh:property [ sh:path ex:startDate ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:date ; sh:lessThanOrEquals ex:endDate ] ;
+    sh:property [ sh:path ex:endDate ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+ex:SkillShape a sh:NodeShape ; sh:targetClass ex:Skill ;
+    sh:property [ sh:path [ sh:inversePath ex:usesSkill ] ; sh:minCount 1 ;
+        sh:class ex:Project ; sh:message "Une competence doit etre liee a un projet." ] .
+ex:CompanyShape a sh:NodeShape ; sh:targetClass ex:Company ;
+    sh:property [ sh:path [ sh:inversePath ex:realizedFor ] ; sh:minCount 1 ;
+        sh:class ex:Project ] .
+ex:RoleShape a sh:NodeShape ; sh:targetClass ex:Role ;
+    sh:property [ sh:path ex:inProject ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class ex:Project ] .
