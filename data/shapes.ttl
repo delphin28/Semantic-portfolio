@@ -17,9 +17,15 @@ ex:ProjectShape a sh:NodeShape ; sh:targetClass ex:Project ;
     sh:property [ sh:path ex:usesSkill ; sh:minCount 1 ; sh:class ex:Skill ;
         sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path ex:realizedFor ; sh:maxCount 1 ; sh:class ex:Company ] ;
-    sh:property [ sh:path ex:startDate ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:property [ sh:path ex:startDate ; sh:maxCount 1 ;
         sh:datatype xsd:date ; sh:lessThanOrEquals ex:endDate ] ;
-    sh:property [ sh:path ex:endDate ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+    sh:property [ sh:path ex:endDate ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path ex:projectStatus ; sh:maxCount 1 ;
+        sh:in ("unknown" "in-progress" "completed") ] ;
+    sh:property [ sh:path ex:projectKind ; sh:maxCount 1 ;
+        sh:in ("repository" "learning") ] ;
+    sh:property [ sh:path ex:isDemo ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path ex:repositoryCreatedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] .
 
 ex:SkillShape a sh:NodeShape ; sh:targetClass ex:Skill ;
     sh:property [ sh:path [ sh:inversePath ex:usesSkill ] ; sh:minCount 1 ;

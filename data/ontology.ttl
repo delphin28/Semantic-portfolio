@@ -14,3 +14,11 @@ ex:hasRole a rdf:Property ; rdfs:domain foaf:Person ; rdfs:range ex:Role .
 ex:inProject a rdf:Property ; rdfs:domain ex:Role ; rdfs:range ex:Project .
 ex:startDate a rdf:Property ; rdfs:range xsd:date .
 ex:endDate a rdf:Property ; rdfs:range xsd:date .
+
+# Provenance and explicit presentation metadata (dates may remain unknown).
+ex:repositoryCreatedAt a rdf:Property ; rdfs:domain ex:Project ; rdfs:range xsd:dateTime .
+ex:sourceCommit a rdf:Property ; rdfs:domain ex:Project ; rdfs:range xsd:string .
+ex:projectStatus a rdf:Property ; rdfs:domain ex:Project ; rdfs:range xsd:string .
+ex:projectKind a rdf:Property ; rdfs:domain ex:Project ; rdfs:range xsd:string .
+ex:isDemo a rdf:Property ; rdfs:domain ex:Project ; rdfs:range xsd:boolean .
+ex:scopeNote a rdf:Property ; rdfs:domain ex:Project ; rdfs:range xsd:string .

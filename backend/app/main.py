@@ -45,7 +45,7 @@ def create_app(
         finally:
             app.state.store.close()
 
-    app = FastAPI(title="Semantic Portfolio", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="Semantic Portfolio", version="0.2.1", lifespan=lifespan)
 
     @app.exception_handler(StorageUnavailable)
     async def storage_unavailable(request: Request, error: StorageUnavailable):
@@ -77,7 +77,7 @@ def create_app(
     def health(request: Request):
         return {
             "status": "ok",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "storage": request.app.state.store.kind,
             "projects": len(request.app.state.store.projects()),
         }

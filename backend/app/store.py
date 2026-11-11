@@ -5,14 +5,14 @@ import tempfile
 from pathlib import Path
 from threading import RLock
 
-from rdflib import Graph, Namespace
+from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import RDFS
 from rdflib.plugins.sparql import prepareQuery
 
 EX = Namespace("https://example.org/portfolio/")
 SCHEMA = Namespace("https://schema.org/")
 ROOT = Path(os.getenv("PROJECT_ROOT", Path(__file__).resolve().parents[2]))
-MAX_BYTES = 1_048_576
+PROV = Namespace("http://www.w3.org/ns/prov#")
 
 
 # Compatibility exports for callers of the v0.1 validation API.
@@ -62,6 +62,16 @@ class PortfolioView:
                     "startDate": str(graph.value(node, EX.startDate) or ""),
                     "endDate": str(graph.value(node, EX.endDate) or ""),
                     "company": str(graph.value(company, RDFS.label)) if company else None,
+                    "repository": str(graph.value(node, SCHEMA.codeRepository) or ""),
+                    "sources": sorted(
+                        str(source) for source in graph.objects(node, PROV.wasDerivedFrom)
+                    ),
+                    "sourceCommit": str(graph.value(node, EX.sourceCommit) or ""),
+                    "repositoryCreatedAt": str(graph.value(node, EX.repositoryCreatedAt) or ""),
+                    "projectKind": str(graph.value(node, EX.projectKind) or "repository"),
+                    "projectStatus": str(graph.value(node, EX.projectStatus) or "unknown"),
+                    "isDemo": graph.value(node, EX.isDemo) == Literal(True),
+                    "scopeNote": str(graph.value(node, EX.scopeNote) or ""),
                     "skills": skills,
                 }
             )
@@ -94,7 +104,7 @@ class Store(PortfolioView):
     def __init__(self, path: Path):
         self.path = path
         self.lock = RLock()
-        source = path if path.exists() else ROOT / "data/demo.ttl"
+        source = path if path.exists() else ROOT / "data/portfolio.ttl"
         self.graph = parse_and_validate(source.read_text(encoding="utf-8"))
 
     def replace(self, text: str):

@@ -2,7 +2,7 @@
 
 Portfolio de connaissances : exploration des projets et compétences dans un graphe RDF, API FastAPI et validation SHACL avant publication.
 
-**Livraison 0.2.0.** Fuseki/TDB2 assure le stockage dans Docker Compose. Le mode fichier de la v0.1 reste disponible. Les projets fournis sont fictifs ; GraphRAG et les modèles ML restent à intégrer.
+**Livraison 0.2.1.** Fuseki/TDB2 assure le stockage dans Docker Compose. Le mode fichier de la v0.1 reste disponible. Le portfolio fourni présente quatre projets issus des dépôts publics de `delphin28`, avec sources et limites documentées. GraphRAG et les modèles ML restent à intégrer.
 
 ## Démarrage avec Fuseki
 
@@ -17,10 +17,10 @@ docker compose up --build -d
 
 Portfolio : http://localhost:8000 · Documentation API : http://localhost:8000/docs
 
-Fuseki démarre **vide** : aucune donnée distante n’est créée ou écrasée au démarrage de l’API. Pour publier les exemples, installer les dépendances Python ci-dessous, définir `INGEST_TOKEN` dans le terminal avec la même valeur que dans `.env`, puis lancer :
+Fuseki démarre **vide** : aucune donnée distante n’est créée ou écrasée au démarrage de l’API. Pour publier les projets GitHub vérifiés, installer les dépendances Python ci-dessous, définir `INGEST_TOKEN` dans le terminal avec la même valeur que dans `.env`, puis lancer :
 
 ```sh
-python scripts/portfolio.py publish --file data/demo.ttl
+python scripts/portfolio.py publish --file data/portfolio.ttl
 ```
 
 Sans jeton, la consultation reste disponible et les écritures/exports sont désactivés. Le volume `fuseki_data` conserve le dataset. Fuseki n’expose aucun port sur l’hôte ; son réseau Docker est interne. L’API est liée à localhost. HTTPS et hébergement public seront traités séparément.
@@ -39,7 +39,7 @@ npm run build --prefix frontend
 uvicorn app.main:app --reload
 ```
 
-Par défaut, Uvicorn utilise le stockage fichier et les exemples si le fichier n’existe pas. `npm run dev --prefix frontend` démarre Vite sur http://localhost:5173, avec `/api` transmis au backend sur le port 8000.
+Par défaut, Uvicorn utilise le stockage fichier et `data/portfolio.ttl` si le fichier persistant n’existe pas. `npm run dev --prefix frontend` démarre Vite sur http://localhost:5173, avec `/api` transmis au backend sur le port 8000.
 
 Pour connecter Uvicorn à un Fuseki existant, définir `STORAGE_BACKEND=fuseki` et `FUSEKI_DATASET_URL=https://votre-serveur/portfolio`. Le dataset doit déjà exister et autoriser les requêtes et les écritures Graph Store. `FUSEKI_USER` et `FUSEKI_PASSWORD` permettent l’authentification Basic si le serveur la demande ; utiliser HTTPS hors réseau local privé. Les URL ne doivent contenir ni identifiants ni paramètres. Cet adaptateur accède directement au service privé et ignore les variables de proxy sortant.
 
@@ -111,9 +111,25 @@ FUSEKI_TEST_URL=http://localhost:3030/portfolio pytest -q backend/tests/integrat
 
 Ces tests remplacent le graphe publié. Ne jamais pointer vers un dataset de production. Pour tester aussi un vrai redémarrage Docker, ajouter `FUSEKI_RESTART_CONTAINER=<nom-du-conteneur-jetable>`.
 
-GitHub Actions exécute les tests backend, le style, la compilation frontend, le démarrage du conteneur applicatif et les tests sur un vrai Fuseki avec redémarrage et volume persistant. `scripts/check_browser.py` couvre les parcours ordinateur/mobile avec Playwright et Chromium (serveur sur le port 8000, trois exemples publiés, package `playwright` et `/usr/bin/chromium` requis séparément).
+GitHub Actions exécute les tests backend, le style, la compilation frontend, le démarrage du conteneur applicatif et les tests sur un vrai Fuseki avec redémarrage et volume persistant. `scripts/check_browser.py` couvre les parcours ordinateur/mobile avec Playwright et Chromium (serveur sur le port 8000, projets réels ou exemples publiés, package `playwright` et `/usr/bin/chromium` requis séparément).
 
 Les dépendances sont figées dans `requirements*.lock` et `frontend/package-lock.json`.
+
+## Projets GitHub et provenance
+
+`data/portfolio.ttl` présente Delph Vault, le modèle Java de bibliotheque-app, AWS IP Lookup (TP DevOps) et Django Polls (tutoriel). Chaque fiche expose son dépôt, les sources liées à une révision précise et les limites du périmètre observé. Aucun dépôt privé n’est inclus.
+
+`data/github-sources.json` conserve les extraits justificatifs, leurs lignes, les SHA de fichiers et les révisions consultées. Le graphe est construit hors ligne à partir de cette revue manuelle :
+
+```sh
+python scripts/build_github_portfolio.py
+```
+
+La création du dépôt GitHub est enregistrée séparément de la date de début du projet. En l’absence d’information explicite, les dates et le statut restent inconnus. Les projets d’apprentissage sont identifiés. Les compétences représentent les technologies attestées par les sources, sans attribuer un niveau d’expertise.
+
+Le mode fichier utilise ces données uniquement au premier démarrage ; les données persistantes existantes sont préservées. Fuseki reste vide au premier démarrage jusqu’à une publication explicite. `data/demo.ttl` demeure un jeu fictif pour les tests et démonstrations, identifié par `ex:isDemo true`.
+
+Cette revue constitue une base de préparation du corpus v0.3, sans extraction LLM ni métrique F1 à ce stade. Voir [les choix éditoriaux et les sources](docs/github-projects.md).
 
 ## Structure
 
@@ -121,7 +137,7 @@ Les dépendances sont figées dans `requirements*.lock` et `frontend/package-loc
 backend/app/                 API, validation, adaptateurs fichier et Fuseki
 backend/tests/               Tests backend et intégration Fuseki
 infra/fuseki/                Image Apache Fuseki/TDB2 et contrôle de santé
-data/                        Ontologie, contraintes SHACL et exemples fictifs
+data/                        Ontologie, contraintes SHACL, projets sourcés et fixtures
 frontend/                    React, TypeScript, Vite et Cytoscape.js
 scripts/                     Publication, export, rapports et contrôle navigateur
 queries/                     Requêtes SPARQL de référence

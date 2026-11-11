@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-11-11
+
+- Quatre projets GitHub publics vérifiés remplacent les exemples au premier démarrage du mode fichier.
+- Fiches avec dépôt, sources liées à une révision et distinction des tutoriels/TP.
+- Manifeste de preuves et construction RDF hors ligne avec validation SHACL.
+- Dates de projet facultatives, statut explicite et date de création du dépôt séparée.
+- Provenance dans l’API et le graphe ; exemples fictifs conservés comme fixtures identifiées.
+- Données persistantes existantes préservées, publication Fuseki toujours explicite.
+
 ## 0.2.0 — 2026-11-11
 
 - Adaptateur Fuseki avec publication transactionnelle TDB2 dans un graphe nommé dédié.

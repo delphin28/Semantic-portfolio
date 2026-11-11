@@ -1,0 +1,118 @@
+@prefix ex: <https://example.org/portfolio/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/portfolio/project/bibliotheque-app> a ex:Project ;
+    rdfs:label "Bibliothèque — modèle Java et tests" ;
+    prov:wasDerivedFrom <https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/pom.xml>,
+        <https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/src/main/java/com/model/Book.java>,
+        <https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/src/test/java/com/bibliotheque/service/LibraryServiceTest.java> ;
+    ex:isDemo false ;
+    ex:projectKind "repository" ;
+    ex:projectStatus "unknown" ;
+    ex:repositoryCreatedAt "2026-09-16T07:33:39+00:00"^^xsd:dateTime ;
+    ex:scopeNote "Projet partiel : LibraryService.java et le workflow Maven sont vides. Aucun service de prêt, pipeline fonctionnel ou taux de couverture n’est revendiqué." ;
+    ex:sourceCommit "f04932637bd843c4ff6fb65c4023403405d5f8a9" ;
+    ex:usesSkill <https://example.org/portfolio/skill/jacoco>,
+        <https://example.org/portfolio/skill/java>,
+        <https://example.org/portfolio/skill/junit>,
+        <https://example.org/portfolio/skill/maven> ;
+    schema:codeRepository <https://github.com/delphin28/bibliotheque-app> ;
+    schema:description "Base de projet Java avec un modèle de livre, son état de disponibilité et des tests JUnit. La configuration Maven inclut Surefire et JaCoCo ; les services de gestion restent à implémenter." .
+
+<https://example.org/portfolio/project/delph-vault> a ex:Project ;
+    rdfs:label "Delph Vault" ;
+    prov:wasDerivedFrom <https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/.github/workflows/ci.yml>,
+        <https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/README.md>,
+        <https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/backend/requirements.txt>,
+        <https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/frontend/package.json> ;
+    ex:isDemo false ;
+    ex:projectKind "repository" ;
+    ex:projectStatus "unknown" ;
+    ex:repositoryCreatedAt "2026-09-07T13:57:36+00:00"^^xsd:dateTime ;
+    ex:scopeNote "Description fondée sur le README et les dépendances du dépôt. Les dates et le statut du projet ne sont pas renseignés." ;
+    ex:sourceCommit "64bc1c1f989e8711f40b88cf3ed7648e42ba0443" ;
+    ex:usesSkill <https://example.org/portfolio/skill/docker>,
+        <https://example.org/portfolio/skill/fastapi>,
+        <https://example.org/portfolio/skill/postgresql>,
+        <https://example.org/portfolio/skill/pytest>,
+        <https://example.org/portfolio/skill/python>,
+        <https://example.org/portfolio/skill/react> ;
+    schema:codeRepository <https://github.com/delphin28/delph-vault> ;
+    schema:description "Gestionnaire de mots de passe avec coffre chiffré, catégories, authentification multifacteur TOTP et export chiffré. Le dépôt documente une interface React, une API FastAPI et une persistance PostgreSQL." .
+
+<https://example.org/portfolio/project/devopstp> a ex:Project ;
+    rdfs:label "AWS IP Lookup — exercice DevOps" ;
+    prov:wasDerivedFrom <https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/README.md>,
+        <https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/awsip.py>,
+        <https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/use.py> ;
+    ex:isDemo false ;
+    ex:projectKind "learning" ;
+    ex:projectStatus "unknown" ;
+    ex:repositoryCreatedAt "2025-11-14T14:22:24+00:00"^^xsd:dateTime ;
+    ex:scopeNote "Exercice pédagogique. Les tâches CodeBuild décrites dans le README ne prouvent pas un déploiement ou un pipeline exécuté." ;
+    ex:sourceCommit "cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4" ;
+    ex:usesSkill <https://example.org/portfolio/skill/ipaddress>,
+        <https://example.org/portfolio/skill/json>,
+        <https://example.org/portfolio/skill/python> ;
+    schema:codeRepository <https://github.com/delphin28/DevopsTP> ;
+    schema:description "Outil Python en ligne de commande qui recherche une adresse IP dans les plages IPv4 publiées par AWS et retourne les préfixes correspondants au format JSON. Le README présente ce dépôt comme support de travaux pratiques DevOps." .
+
+<https://example.org/portfolio/project/django-polls> a ex:Project ;
+    rdfs:label "Django Polls — tutoriel de sondages" ;
+    prov:wasDerivedFrom <https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/Dockerfile>,
+        <https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/README.md>,
+        <https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/polls/models.py>,
+        <https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/polls/views.py> ;
+    ex:isDemo false ;
+    ex:projectKind "learning" ;
+    ex:projectStatus "unknown" ;
+    ex:repositoryCreatedAt "2025-11-14T16:33:45+00:00"^^xsd:dateTime ;
+    ex:scopeNote "Le README identifie explicitement un tutoriel et une application de référence. Aucune création originale du tutoriel, validation de pipeline ou mise en production n’est affirmée." ;
+    ex:sourceCommit "abbac79ed9908dcf00a0ba71f46d2a3adae1f57c" ;
+    ex:usesSkill <https://example.org/portfolio/skill/django>,
+        <https://example.org/portfolio/skill/docker>,
+        <https://example.org/portfolio/skill/python> ;
+    schema:codeRepository <https://github.com/delphin28/Django-polls> ;
+    schema:description "Application de sondages issue du tutoriel Django : questions, choix de réponses, vote et affichage des résultats. Le dépôt inclut des modèles Django, des vues et un Dockerfile." .
+
+<https://example.org/portfolio/skill/django> a ex:Skill ;
+    rdfs:label "Django" .
+
+<https://example.org/portfolio/skill/fastapi> a ex:Skill ;
+    rdfs:label "FastAPI" .
+
+<https://example.org/portfolio/skill/ipaddress> a ex:Skill ;
+    rdfs:label "Adressage IP" .
+
+<https://example.org/portfolio/skill/jacoco> a ex:Skill ;
+    rdfs:label "JaCoCo" .
+
+<https://example.org/portfolio/skill/java> a ex:Skill ;
+    rdfs:label "Java" .
+
+<https://example.org/portfolio/skill/json> a ex:Skill ;
+    rdfs:label "JSON" .
+
+<https://example.org/portfolio/skill/junit> a ex:Skill ;
+    rdfs:label "JUnit" .
+
+<https://example.org/portfolio/skill/maven> a ex:Skill ;
+    rdfs:label "Maven" .
+
+<https://example.org/portfolio/skill/postgresql> a ex:Skill ;
+    rdfs:label "PostgreSQL" .
+
+<https://example.org/portfolio/skill/pytest> a ex:Skill ;
+    rdfs:label "Pytest" .
+
+<https://example.org/portfolio/skill/react> a ex:Skill ;
+    rdfs:label "React" .
+
+<https://example.org/portfolio/skill/docker> a ex:Skill ;
+    rdfs:label "Docker" .
+
+<https://example.org/portfolio/skill/python> a ex:Skill ;
+    rdfs:label "Python" .
