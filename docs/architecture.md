@@ -1,4 +1,4 @@
-# Architecture de la livraison 0.2.0
+# Architecture de la livraison 0.2.1
 
 ## Publication
 
@@ -44,7 +44,7 @@ Les rapports ne sont pas stockés sur le serveur. Leur téléchargement et l’e
 
 ## Compatibilité fichier
 
-Le mode fichier conserve la validation et le remplacement atomique de la v0.1. Un seul processus et un seul écrivain restent nécessaires. Les exemples sont utilisés uniquement en l’absence de fichier persistant.
+Le mode fichier conserve la validation et le remplacement atomique de la v0.1. Un seul processus et un seul écrivain restent nécessaires. Le portfolio GitHub vérifié est utilisé uniquement en l’absence de fichier persistant. Les exemples fictifs restent un jeu séparé.
 
 La migration est explicite : démarrer la nouvelle API en mode fichier, exporter, démarrer Fuseki, puis publier la sauvegarde. Aucun volume n’est détruit ou migré implicitement.
 
@@ -55,3 +55,11 @@ La migration est explicite : démarrer la nouvelle API en mode fichier, exporter
 Pour une sauvegarde complète TDB2, arrêter Fuseki et copier le volume, ou utiliser les outils de sauvegarde Jena adaptés. Ne pas copier les fichiers actifs du volume comme une sauvegarde cohérente. Une seule instance Fuseki peut ouvrir un volume TDB2 donné.
 
 Les tests CI vérifient la persistance après redémarrage réel du conteneur. Les scénarios de panne électrique, les sauvegardes planifiées, HTTPS et la restauration d’infrastructure seront traités avec la livraison de déploiement.
+
+## Provenance GitHub
+
+Le contenu initial est issu d’une revue manuelle de quatre dépôts publics. Les extraits justificatifs, SHA de blobs et commits sont conservés dans `data/github-sources.json`, puis transformés hors ligne en `data/portfolio.ttl`. `prov:wasDerivedFrom` relie les projets aux fichiers sources et `schema:codeRepository` au dépôt.
+
+`ex:repositoryCreatedAt` désigne la création du dépôt, sans être réutilisé comme date du projet. Les propriétés `ex:startDate` et `ex:endDate` sont facultatives, mais leurs types et leur ordre restent contrôlés lorsqu’elles sont présentes. `ex:projectStatus` est explicite (`unknown`, `in-progress`, `completed`) et ne se déduit pas de l’absence de date de fin.
+
+L’interface distingue les exemples (`ex:isDemo true`) des projets réels et les exercices (`ex:projectKind learning`) des autres dépôts. Les liens affichés sont limités aux URL HTTPS GitHub, sans identifiants. Les données persistantes et distantes ne sont jamais remplacées automatiquement par ce nouveau contenu initial.

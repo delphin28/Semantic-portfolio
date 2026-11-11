@@ -11,6 +11,7 @@ AUTH = {"Authorization": "Bearer test"}
 
 @pytest.fixture
 def client(tmp_path):
+    (tmp_path / "data.ttl").write_text(DEMO, encoding="utf-8")
     with TestClient(create_app(tmp_path / "data.ttl", "test")) as client:
         yield client
 

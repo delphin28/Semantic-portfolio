@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-11",
+  "method": "Manual review of public repository documentation and source files. Repository ownership does not establish sole authorship. No LLM extraction or independent evaluation score is claimed.",
+  "projects": [
+    {
+      "repo": "delphin28/delph-vault",
+      "repository": "https://github.com/delphin28/delph-vault",
+      "visibility": "public",
+      "commit": "64bc1c1f989e8711f40b88cf3ed7648e42ba0443",
+      "repositoryCreatedAt": "2026-09-07T13:57:36Z",
+      "projectStartDate": null,
+      "projectEndDate": null,
+      "projectStatus": "unknown",
+      "title": "Delph Vault",
+      "kind": "repository",
+      "description": "Gestionnaire de mots de passe avec coffre chiffré, catégories, authentification multifacteur TOTP et export chiffré. Le dépôt documente une interface React, une API FastAPI et une persistance PostgreSQL.",
+      "limitations": "Description fondée sur le README et les dépendances du dépôt. Les dates et le statut du projet ne sont pas renseignés.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "blobSha": "e7a478bb5fb9df3bf76074ace1f8a21f40973872",
+          "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/README.md",
+          "startLine": 3,
+          "endLine": 3,
+          "quote": "Delph Vault is a security-focused password manager with a React single-page frontend, a FastAPI backend, and PostgreSQL persistence."
+        }
+      ],
+      "skills": [
+        {
+          "id": "python",
+          "label": "Python",
+          "evidence": [
+            {
+              "path": "README.md",
+              "blobSha": "e7a478bb5fb9df3bf76074ace1f8a21f40973872",
+              "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/README.md",
+              "startLine": 56,
+              "endLine": 56,
+              "quote": "Python 3.12"
+            }
+          ]
+        },
+        {
+          "id": "fastapi",
+          "label": "FastAPI",
+          "evidence": [
+            {
+              "path": "backend/requirements.txt",
+              "blobSha": "1989b920a27e77da2013123eb300dfac57b2df9f",
+              "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/backend/requirements.txt",
+              "startLine": 1,
+              "endLine": 1,
+              "quote": "fastapi"
+            }
+          ]
+        },
+        {
+          "id": "react",
+          "label": "React",
+          "evidence": [
+            {
+              "path": "frontend/package.json",
+              "blobSha": "211aad2b62ef01091bdd8ebef8357c8fccc5f7b4",
+              "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/frontend/package.json",
+              "startLine": 16,
+              "endLine": 16,
+              "quote": "\"react\":"
+            }
+          ]
+        },
+        {
+          "id": "postgresql",
+          "label": "PostgreSQL",
+          "evidence": [
+            {
+              "path": "README.md",
+              "blobSha": "e7a478bb5fb9df3bf76074ace1f8a21f40973872",
+              "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/README.md",
+              "startLine": 3,
+              "endLine": 3,
+              "quote": "PostgreSQL persistence"
+            }
+          ]
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "evidence": [
+            {
+              "path": "README.md",
+              "blobSha": "e7a478bb5fb9df3bf76074ace1f8a21f40973872",
+              "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/README.md",
+              "startLine": 5,
+              "endLine": 5,
+              "quote": "Docker Compose provides the complete local deployment"
+            }
+          ]
+        },
+        {
+          "id": "pytest",
+          "label": "Pytest",
+          "evidence": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "blobSha": "81c73a41195bc86d19b84e857abcd967c7148a6e",
+              "url": "https://github.com/delphin28/delph-vault/blob/64bc1c1f989e8711f40b88cf3ed7648e42ba0443/.github/workflows/ci.yml",
+              "startLine": 33,
+              "endLine": 33,
+              "quote": "pytest -q"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "delphin28/bibliotheque-app",
+      "repository": "https://github.com/delphin28/bibliotheque-app",
+      "visibility": "public",
+      "commit": "f04932637bd843c4ff6fb65c4023403405d5f8a9",
+      "repositoryCreatedAt": "2026-09-16T07:33:39Z",
+      "projectStartDate": null,
+      "projectEndDate": null,
+      "projectStatus": "unknown",
+      "title": "Bibliothèque — modèle Java et tests",
+      "kind": "repository",
+      "description": "Base de projet Java avec un modèle de livre, son état de disponibilité et des tests JUnit. La configuration Maven inclut Surefire et JaCoCo ; les services de gestion restent à implémenter.",
+      "limitations": "Projet partiel : LibraryService.java et le workflow Maven sont vides. Aucun service de prêt, pipeline fonctionnel ou taux de couverture n’est revendiqué.",
+      "evidence": [
+        {
+          "path": "src/main/java/com/model/Book.java",
+          "blobSha": "7cb4c3cca7dd0fdf0b47b9ddc814724877ab3b36",
+          "url": "https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/src/main/java/com/model/Book.java",
+          "startLine": 3,
+          "endLine": 3,
+          "quote": "public class Book"
+        },
+        {
+          "path": "src/test/java/com/bibliotheque/service/LibraryServiceTest.java",
+          "blobSha": "2c16ce4f841a5aa0f47b64e793f9c6b6fec82595",
+          "url": "https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/src/test/java/com/bibliotheque/service/LibraryServiceTest.java",
+          "startLine": 14,
+          "endLine": 14,
+          "quote": "@DisplayName(\"un livre neuf est disponible\")"
+        }
+      ],
+      "skills": [
+        {
+          "id": "java",
+          "label": "Java",
+          "evidence": [
+            {
+              "path": "pom.xml",
+              "blobSha": "481bc03db05ab49c03d88b53c9bf3e30e287beda",
+              "url": "https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/pom.xml",
+              "startLine": 14,
+              "endLine": 14,
+              "quote": "<maven.compiler.source>17</maven.compiler.source>"
+            }
+          ]
+        },
+        {
+          "id": "maven",
+          "label": "Maven",
+          "evidence": [
+            {
+              "path": "pom.xml",
+              "blobSha": "481bc03db05ab49c03d88b53c9bf3e30e287beda",
+              "url": "https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/pom.xml",
+              "startLine": 7,
+              "endLine": 7,
+              "quote": "<modelVersion>4.0.0</modelVersion>"
+            }
+          ]
+        },
+        {
+          "id": "junit",
+          "label": "JUnit",
+          "evidence": [
+            {
+              "path": "pom.xml",
+              "blobSha": "481bc03db05ab49c03d88b53c9bf3e30e287beda",
+              "url": "https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/pom.xml",
+              "startLine": 26,
+              "endLine": 26,
+              "quote": "<artifactId>junit-jupiter</artifactId>"
+            }
+          ]
+        },
+        {
+          "id": "jacoco",
+          "label": "JaCoCo",
+          "evidence": [
+            {
+              "path": "pom.xml",
+              "blobSha": "481bc03db05ab49c03d88b53c9bf3e30e287beda",
+              "url": "https://github.com/delphin28/bibliotheque-app/blob/f04932637bd843c4ff6fb65c4023403405d5f8a9/pom.xml",
+              "startLine": 43,
+              "endLine": 43,
+              "quote": "<artifactId>jacoco-maven-plugin</artifactId>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "delphin28/DevopsTP",
+      "repository": "https://github.com/delphin28/DevopsTP",
+      "visibility": "public",
+      "commit": "cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4",
+      "repositoryCreatedAt": "2025-11-14T14:22:24Z",
+      "projectStartDate": null,
+      "projectEndDate": null,
+      "projectStatus": "unknown",
+      "title": "AWS IP Lookup — exercice DevOps",
+      "kind": "learning",
+      "description": "Outil Python en ligne de commande qui recherche une adresse IP dans les plages IPv4 publiées par AWS et retourne les préfixes correspondants au format JSON. Le README présente ce dépôt comme support de travaux pratiques DevOps.",
+      "limitations": "Exercice pédagogique. Les tâches CodeBuild décrites dans le README ne prouvent pas un déploiement ou un pipeline exécuté.",
+      "evidence": [
+        {
+          "path": "src/awsip.py",
+          "blobSha": "552a5fad878dc765939d6f223899fbdb8f4e7185",
+          "url": "https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/awsip.py",
+          "startLine": 24,
+          "endLine": 24,
+          "quote": "return [prefix for prefix in ip_range_data if ipaddress.ip_address(ip_to_find) in ipaddress.ip_network(prefix['ip_prefix'])]"
+        },
+        {
+          "path": "src/use.py",
+          "blobSha": "18978f7b5fa1d48b3240c90672246257b89dca70",
+          "url": "https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/use.py",
+          "startLine": 5,
+          "endLine": 5,
+          "quote": "sys.stdout.write(json.dumps(find_ip(download_aws_ip_set(), sys.argv[1]), indent=2))"
+        },
+        {
+          "path": "README.md",
+          "blobSha": "f761ea60debaafcbc4da3ec5bc63383e847764f1",
+          "url": "https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/README.md",
+          "startLine": 26,
+          "endLine": 26,
+          "quote": "## DevOps Tasks"
+        }
+      ],
+      "skills": [
+        {
+          "id": "python",
+          "label": "Python",
+          "evidence": [
+            {
+              "path": "src/awsip.py",
+              "blobSha": "552a5fad878dc765939d6f223899fbdb8f4e7185",
+              "url": "https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/awsip.py",
+              "startLine": 3,
+              "endLine": 3,
+              "quote": "import ipaddress"
+            }
+          ]
+        },
+        {
+          "id": "json",
+          "label": "JSON",
+          "evidence": [
+            {
+              "path": "src/use.py",
+              "blobSha": "18978f7b5fa1d48b3240c90672246257b89dca70",
+              "url": "https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/use.py",
+              "startLine": 5,
+              "endLine": 5,
+              "quote": "json.dumps"
+            }
+          ]
+        },
+        {
+          "id": "ipaddress",
+          "label": "Adressage IP",
+          "evidence": [
+            {
+              "path": "src/awsip.py",
+              "blobSha": "552a5fad878dc765939d6f223899fbdb8f4e7185",
+              "url": "https://github.com/delphin28/DevopsTP/blob/cfd84bd582f9ae1b09859556d7dc2d8f8ee592c4/src/awsip.py",
+              "startLine": 24,
+              "endLine": 24,
+              "quote": "ipaddress.ip_network"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "delphin28/Django-polls",
+      "repository": "https://github.com/delphin28/Django-polls",
+      "visibility": "public",
+      "commit": "abbac79ed9908dcf00a0ba71f46d2a3adae1f57c",
+      "repositoryCreatedAt": "2025-11-14T16:33:45Z",
+      "projectStartDate": null,
+      "projectEndDate": null,
+      "projectStatus": "unknown",
+      "title": "Django Polls — tutoriel de sondages",
+      "kind": "learning",
+      "description": "Application de sondages issue du tutoriel Django : questions, choix de réponses, vote et affichage des résultats. Le dépôt inclut des modèles Django, des vues et un Dockerfile.",
+      "limitations": "Le README identifie explicitement un tutoriel et une application de référence. Aucune création originale du tutoriel, validation de pipeline ou mise en production n’est affirmée.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "blobSha": "8d65b0e3194ee9c51e737d389e05d427e5d99d8f",
+          "url": "https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/README.md",
+          "startLine": 3,
+          "endLine": 3,
+          "quote": "This repository contains the complete code for the"
+        },
+        {
+          "path": "polls/views.py",
+          "blobSha": "749660c850c5e072d9b22b7f4fb2f76b3d571895",
+          "url": "https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/polls/views.py",
+          "startLine": 40,
+          "endLine": 40,
+          "quote": "def vote(request, question_id):"
+        }
+      ],
+      "skills": [
+        {
+          "id": "python",
+          "label": "Python",
+          "evidence": [
+            {
+              "path": "Dockerfile",
+              "blobSha": "68851107ed67cd4cfc7ee03d1494181347ee0073",
+              "url": "https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/Dockerfile",
+              "startLine": 2,
+              "endLine": 2,
+              "quote": "FROM python:3.13.3"
+            }
+          ]
+        },
+        {
+          "id": "django",
+          "label": "Django",
+          "evidence": [
+            {
+              "path": "polls/models.py",
+              "blobSha": "70f5466a0ef5da3bd385a835ab4f3f4d1afa4b56",
+              "url": "https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/polls/models.py",
+              "startLine": 3,
+              "endLine": 3,
+              "quote": "from django.db import models"
+            }
+          ]
+        },
+        {
+          "id": "docker",
+          "label": "Docker",
+          "evidence": [
+            {
+              "path": "Dockerfile",
+              "blobSha": "68851107ed67cd4cfc7ee03d1494181347ee0073",
+              "url": "https://github.com/delphin28/Django-polls/blob/abbac79ed9908dcf00a0ba71f46d2a3adae1f57c/Dockerfile",
+              "startLine": 2,
+              "endLine": 2,
+              "quote": "FROM python:3.13.3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
