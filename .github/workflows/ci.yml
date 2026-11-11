@@ -35,4 +35,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose build
+      - run: docker build -t semantic-portfolio:ci .
+      - run: docker run -d --name portfolio -p 127.0.0.1:8000:8000 semantic-portfolio:ci
+      - name: Verify container API and frontend
+        run: |
+          python - <<'PYCODE'
+          import time
+          import urllib.request
+          for attempt in range(30):
+              try:
+                  for path in ['/api/health', '/']:
+                      with urllib.request.urlopen('http://127.0.0.1:8000' + path, timeout=2) as response:
+                          assert response.status == 200
+                  break
+              except (OSError, AssertionError):
+                  if attempt == 29:
+                      raise
+                  time.sleep(1)
+          PYCODE
+      - if: failure()
+        run: docker logs portfolio

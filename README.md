@@ -74,7 +74,7 @@ pytest -q
 npm run build --prefix frontend
 ```
 
-GitHub Actions exécute les tests backend, le contrôle de style, la compilation TypeScript et la construction Docker. Les dépendances sont figées dans les fichiers `requirements*.lock` et `frontend/package-lock.json`.
+GitHub Actions exécute les tests backend, le contrôle de style, la compilation TypeScript et la construction Docker et le démarrage du conteneur. Le script `scripts/check_browser.py` vérifie aussi les parcours ordinateur/mobile avec Playwright et Chromium (serveur actif sur le port 8000 ; installer `playwright` séparément et disposer de `/usr/bin/chromium`). Les dépendances sont figées dans les fichiers `requirements*.lock` et `frontend/package-lock.json`.
 
 Les contraintes couvrent les noms, descriptions, compétences référencées, dates et certaines relations orphelines. Elles ne constituent pas une garantie universelle de cohérence : les règles évolueront avec l’ontologie.
 
