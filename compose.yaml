@@ -3,16 +3,36 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${PORTFOLIO_PORT:-8000}:8000"
     environment:
       INGEST_TOKEN: ${INGEST_TOKEN:-}
-    volumes:
-      - portfolio_data:/app/var
+      STORAGE_BACKEND: fuseki
+      FUSEKI_DATASET_URL: http://fuseki:3030/portfolio
+    depends_on:
+      fuseki:
+        condition: service_healthy
+    networks: [default, data]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 20s
+      start_period: 40s
+  fuseki:
+    build: ./infra/fuseki
+    restart: unless-stopped
+    volumes:
+      - fuseki_data:/fuseki
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "bash", "/opt/fuseki/healthcheck.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    # No host port. Only portfolio can reach this unauthenticated private service.
+networks:
+  data:
+    internal: true
 volumes:
-  portfolio_data:
+  fuseki_data:

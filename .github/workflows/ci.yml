@@ -16,7 +16,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.lock
       - run: pip install --no-deps -e .
-      - run: ruff check backend
+      - run: ruff check backend scripts
+      - run: ruff format --check backend scripts
       - run: pytest -q
   frontend:
     runs-on: ubuntu-latest
@@ -55,3 +56,38 @@ jobs:
           PYCODE
       - if: failure()
         run: docker logs portfolio
+
+  fuseki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.lock
+      - run: pip install --no-deps -e .
+      - run: docker build -t semantic-fuseki:ci infra/fuseki
+      - run: >-
+          docker run -d --name fuseki-test -p 127.0.0.1:3030:3030
+          --mount source=fuseki-test-data,target=/fuseki semantic-fuseki:ci
+      - name: Wait for Fuseki readiness
+        run: |
+          python - <<'PYCODE'
+          import time
+          import urllib.request
+          for attempt in range(60):
+              try:
+                  urllib.request.urlopen('http://localhost:3030/$/ping', timeout=2)
+                  break
+              except OSError:
+                  if attempt == 59:
+                      raise
+                  time.sleep(1)
+          PYCODE
+      - run: pytest -q backend/tests/integration
+        env:
+          FUSEKI_TEST_URL: http://localhost:3030/portfolio
+          FUSEKI_RESTART_CONTAINER: fuseki-test
+      - if: failure()
+        run: docker logs fuseki-test

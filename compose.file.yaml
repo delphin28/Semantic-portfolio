@@ -1,0 +1,14 @@
+# Compatibility mode: docker compose -f compose.file.yaml up --build -d
+services:
+  portfolio:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTFOLIO_PORT:-8000}:8000"
+    environment:
+      INGEST_TOKEN: ${INGEST_TOKEN:-}
+      STORAGE_BACKEND: file
+    volumes:
+      - portfolio_data:/app/var
+volumes:
+  portfolio_data:
